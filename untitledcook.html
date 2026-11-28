@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFP GROUP - Mfumo wa Maombi ya Mkopo</title>
+    <style>
+        :root {
+            --primary: #1b5e20; /* Kijani cha SAFP */
+            --secondary: #2e7d32;
+            --accent: #f57c00;
+            --bg: #f4f7f6;
+            --text: #222;
+            --border: #ccc;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .alert-box {
+            background-color: #fff3e0;
+            border-left: 5px solid var(--accent);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 0.92rem;
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+            margin-top: 25px;
+            font-size: 1.25rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.92rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(27, 94, 32, 0.2);
+        }
+
+        .calc-summary {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #a5d6a7;
+            margin-top: 10px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .calc-row.highlight {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.05rem;
+            border-top: 1px dashed #81c784;
+            padding-top: 6px;
+        }
+
+        .contract-box {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            max-height: 320px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .contract-dynamic {
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .signature-pad {
+            border: 2px dashed #999;
+            border-radius: 6px;
+            background: #fff;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .img-preview {
+            max-width: 100%;
+            max-height: 220px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            display: none;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-generate {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-generate:hover {
+            background-color: #124116;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        .btn-clear {
+            background-color: #e0e0e0;
+            color: #333;
+            flex: 0 0 auto;
+            min-width: auto;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        /* Fomu ya Mwisho Iliyokusanywa (Summary Sheet) */
+        #finalFormContainer {
+            display: none;
+            margin-top: 30px;
+            border: 2px solid var(--primary);
+            padding: 25px;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .summary-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .summary-table td {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            font-size: 0.92rem;
+        }
+
+        .summary-table td:first-child {
+            font-weight: bold;
+            background: #f9f9f9;
+            width: 40%;
+        }
+
+        .error-text {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            display: none;
+            margin-top: 4px;
+        }
+
+        /* Print styling ili fomu itoke vizuri ikihifadhiwa kama PDF */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #finalFormContainer, #finalFormContainer * {
+                visibility: visible;
+            }
+            #finalFormContainer {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SAFP GROUP</h1>
+    <p>Simba Agricultural and Food Products — Kitengo cha Mikopo ya Dharura</p>
+</header>
+
+<div class="container">
+    <div class="alert-box">
+        <strong>MASHARTI MUHIMU YA MKOPO:</strong><br>
+        • Kiwango cha juu cha mkopo ni <strong>TZS 50,000/=</strong>.<br>
+        • Riba ni <strong>15% kwa mwezi</strong> (muda wa marejesho ni siku 30).<br>
+        • <strong>Dhamana:</strong> Lazima uweke kitu/kifaa chenye thamani isiyopungua <strong>mara mbili (2x)</strong> ya kiasi cha mkopo unaoomba.
+    </div>
+
+    <form id="loanForm" onsubmit="return false;">
+        <!-- SEHEMU 1: TAARIFA ZA MWOMBAJI -->
+        <h2>1. Taarifa Binafsi za Mwombaji</h2>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="fullName">Majina Kamili (Matatu) *</label>
+                <input type="text" id="fullName" placeholder="Mfano: Juma Bakari Ally" required oninput="updateContract()">
+            </div>
+            <div class="form-group">
+                <label for="phone">Namba ya Simu (WhatsApp) *</label>
+                <input type="tel" id="phone" placeholder="Mfano: 0712345678" required oninput="updateContract()">
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="idNumber">Namba ya NIDA / Kitambulisho cha Chuo *</label>
+                <input type="text" id="idNumber" placeholder="Weka namba ya kitambulisho" required oninput="updateContract()">
+            </div>
+            <div class="form-group">
+                <label for="residence">Makazi / Chuo / Mtaa *</label>
+                <input type="text" id="residence" placeholder="Mfano: Moshi Mjini / Chuo cha Optometry" required oninput="updateContract()">
+            </div>
+        </div>
+
+        <!-- SEHEMU 2: MAELEZO YA MKOPO -->
+        <h2>2. Kiasi cha Mkopo & Riba (15%)</h2>
+        <div class="form-group">
+            <label for="loanAmount">Kiasi Unachoomba (TZS - Kisizidi 50,000/=) *</label>
+            <input type="number" id="loanAmount" min="5000" max="50000" step="1000" placeholder="Andika kiasi kati ya 5,000 hadi 50,000" required oninput="calculateLoan()">
+            <div id="amountError" class="error-text">Kiasi cha mkopo hakiruhusiwi kuzidi TZS 50,000/= wala kuwa chini ya TZS 5,000/=.</div>
+        </div>
+
+        <div class="calc-summary">
+            <div class="calc-row">
+                <span>Kiasi cha Mkopo (Principal):</span>
+                <span id="dispPrincipal">TZS 0</span>
+            </div>
+            <div class="calc-row">
+                <span>Riba (15% kwa mwezi):</span>
+                <span id="dispInterest">TZS 0</span>
+            </div>
+            <div class="calc-row highlight">
+                <span>Jumla ya Marejesho (Baada ya Siku 30):</span>
+                <span id="dispTotal">TZS 0</span>
+            </div>
+            <div class="calc-row" style="color: #d84315; font-weight: bold; margin-top: 8px;">
+                <span>Thamani ya Chini ya Dhamana (Mara 2):</span>
+                <span id="dispCollateralReq">TZS 0</span>
+            </div>
+        </div>
+
+        <!-- SEHEMU 3: DHAMANA NA PICHA YA KIFAA -->
+        <h2>3. Taarifa za Dhamana & Picha ya Kifaa</h2>
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="collateralName">Aina ya Kifaa / Dhamana *</label>
+                <input type="text" id="collateralName" placeholder="Mfano: Simu Samsung A14 / Laptop HP" required oninput="updateContract()">
+            </div>
+            <div class="form-group">
+                <label for="collateralValue">Thamani Halisi ya Kifaa (TZS) *</label>
+                <input type="number" id="collateralValue" placeholder="Lazima iwe mara 2 ya mkopo" required oninput="validateCollateral()">
+                <div id="collateralError" class="error-text">Thamani ya dhamana lazima iwe angalau mara 2 ya kiasi cha mkopo!</div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="collateralDesc">Maelezo ya Ziada ya Kifaa (Serial No / IMEI / Hali yake) *</label>
+            <textarea id="collateralDesc" rows="2" placeholder="Mfano: IMEI 3546..., rangi nyeusi, haina mpasuko, inafanya kazi vizuri." required oninput="updateContract()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="collateralPhoto">Pakia Picha ya Kifaa Husika (Dhamana) *</label>
+            <input type="file" id="collateralPhoto" accept="image/*" required onchange="previewImage(event)">
+            <img id="photoPreview" class="img-preview" alt="Picha ya Dhamana">
+        </div>
+
+        <!-- SEHEMU 4: MKATABA WA MKOPO -->
+        <h2>4. Mkataba wa Mkopo (Jaza & Saini Hapa Hapo)</h2>
+        <div class="contract-box" id="contractText">
+            <p style="text-align: center; font-weight: bold;">MKATABA WA MKOPO WA DHARURA — SAFP GROUP</p>
+            <p>Mkataba huu umefungwa leo tarehe <span class="contract-dynamic" id="cDate">...</span> baina ya <strong>SAFP GROUP</strong> (ambaye katika mkataba huu atajulikana kama <em>"Mkopeshaji"</em>) na Ndg. <span class="contract-dynamic" id="cName">[Jina la Mwombaji]</span> mwenye kitambulisho namba <span class="contract-dynamic" id="cId">[Namba ya Kitambulisho]</span>, mkazi wa <span class="contract-dynamic" id="cResidence">[Makazi]</span>, simu namba <span class="contract-dynamic" id="cPhone">[Simu]</span> (ambaye atajulikana kama <em>"Mkopaji"</em>).</p>
+            
+            <p><strong>1. Kiasi na Riba:</strong> Mkopeshaji amekubali kumkopesha Mkopaji kiasi cha <strong>TZS <span class="contract-dynamic" id="cAmount">0</span>/=</strong> kwa riba ya <strong>15% kwa mwezi</strong>. Mkopaji atarejesha jumla ya <strong>TZS <span class="contract-dynamic" id="cTotal">0</span>/=</strong> ndani ya siku 30 tangu tarehe ya kupokea fedha.</p>
+            
+            <p><strong>2. Dhamana:</strong> Ili kudhamini mkopo huu, Mkopaji ameweka rehani kifaa kifuatacho: <span class="contract-dynamic" id="cCollateral">[Aina ya Kifaa - Maelezo]</span> chenye thamani ya <strong>TZS <span class="contract-dynamic" id="cCollVal">0</span>/=</strong> (ambayo ni sawa au zaidi ya mara mbili ya mkopo).</p>
+            
+            <p><strong>3. Masharti ya Ukiukwaji:</strong> Endapo Mkopaji atashindwa kurejesha deni lote ndani ya muda uliopangwa bila makubaliano ya maandishi, SAFP GROUP itakuwa na mamlaka kamili ya kuuza au kumiliki dhamana tajwa hapo juu ili kufidia deni na gharama za uendeshaji bila pingamizi lolote.</p>
+            
+            <p><strong>4. Tamko la Mkopaji:</strong> Ninathibitisha kuwa kifaa nilichoweka dhamana ni mali yangu halali na hakina mgogoro wowote wa kisheria.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Weka Saini Yako Hapa (Tumia Kidole au Mouse) *</label>
+                <canvas id="sigCanvas" class="signature-pad" width="320" height="110"></canvas><br>
+                <button type="button" class="btn-clear" onclick="clearSignature()">Futa Saini</button>
+            </div>
+            <div class="form-group">
+                <label for="contractUpload">AU Pakia Mkataba Uliosainiwa (Hiari - Picha/PDF)</label>
+                <input type="file" id="contractUpload" accept="image/*,.pdf" onchange="handleContractFile(event)">
+                <small id="uploadedFileName" style="color: var(--primary); display: block; margin-top: 5px;"></small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="agreeTerms" required style="width: auto;">
+                <span>Nimesoma, nimeelewa, na ninakubaliana na masharti yote ya mkataba wa SAFP GROUP.</span>
+            </label>
+        </div>
+
+        <!-- VITUFE VYA KUTENGENEZA FOMU NA KUTUMA WHATSAPP -->
+        <div class="btn-group">
+            <button type="button" class="btn-generate" onclick="generateSummaryForm()">1. Tengeneza Fomu Kamili</button>
+            <button type="button" class="btn-whatsapp" onclick="sendToWhatsApp()">2. Tuma Maombi WhatsApp (0754690089)</button>
+        </div>
+    </form>
+
+    <!-- FOMU MOJA ILIYOKUSANYA MAELEZO YOTE -->
+    <div id="finalFormContainer">
+        <div class="summary-header">
+            <h2 style="margin:0; border:none;">FOMU RASMI YA MAOMBI YA MKOPO — SAFP GROUP</h2>
+            <p style="margin:4px 0 0; font-size: 0.9rem;">Tarehe: <span id="sumDate"></span> | Namba ya Kumbukumbu: <span id="sumRef"></span></p>
+        </div>
+
+        <table class="summary-table">
+            <tr><td>Majina Kamili ya Mwombaji</td><td id="sumName"></td></tr>
+            <tr><td>Namba ya Simu</td><td id="sumPhone"></td></tr>
+            <tr><td>Kitambulisho (NIDA/Chuo)</td><td id="sumId"></td></tr>
+            <tr><td>Makazi / Eneo</td><td id="sumResidence"></td></tr>
+            <tr><td>Kiasi cha Mkopo Kinachoombwa</td><td id="sumAmount" style="font-weight:bold;"></td></tr>
+            <tr><td>Riba (15% kwa Mwezi)</td><td id="sumInterest"></td></tr>
+            <tr><td>Jumla ya Marejesho (Siku 30)</td><td id="sumTotal" style="font-weight:bold; color: #1b5e20;"></td></tr>
+            <tr><td>Dhamana Iliyowekwa</td><td id="sumCollateral"></td></tr>
+            <tr><td>Thamani ya Dhamana</td><td id="sumCollVal"></td></tr>
+            <tr><td>Maelezo ya Kifaa</td><td id="sumCollDesc"></td></tr>
+            <tr><td>Hali ya Mkataba</td><td id="sumContractStatus"></td></tr>
+        </table>
+
+        <div class="grid-2" style="margin-top: 15px; align-items: start;">
+            <div>
+                <strong>Picha ya Kifaa (Dhamana):</strong><br>
+                <img id="sumPhoto" style="max-width: 100%; max-height: 200px; border: 1px solid #ccc; border-radius: 5px; margin-top: 5px;" alt="Hakuna Picha">
+            </div>
+            <div>
+                <strong>Saini ya Mkopaji:</strong><br>
+                <img id="sumSig" style="max-width: 100%; max-height: 110px; border: 1px solid #ccc; border-radius: 5px; margin-top: 5px; background: #fff;" alt="Saini">
+                <p style="font-size: 0.85rem; margin-top: 10px;">
+                    <em>Imethibitishwa na Mkopaji:</em> <strong id="sumSignerName"></strong>
+                </p>
+            </div>
+        </div>
+
+        <div class="btn-group no-print" style="margin-top: 20px;">
+            <button type="button" class="btn-generate" onclick="window.print()">Hifadhi Fomu kama PDF / Print</button>
+            <button type="button" class="btn-whatsapp" onclick="sendToWhatsApp()">Tuma Kwenda WhatsApp (0754690089)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Weka tarehe ya leo kwenye mkataba
+    const today = new Date().toLocaleDateString('sw-TZ', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('cDate').innerText = today;
+
+    let uploadedContractName = "";
+    let collateralImgDataUrl = "";
+
+    // Kokotoa Mkopo na Riba
+    function calculateLoan() {
+        const amountInput = document.getElementById('loanAmount');
+        const amount = parseFloat(amountInput.value) || 0;
+        const errorDiv = document.getElementById('amountError');
+
+        if (amount > 50000 || (amount > 0 && amount < 5000)) {
+            errorDiv.style.display = 'block';
+        } else {
+            errorDiv.style.display = 'none';
+        }
+
+        const interest = amount * 0.15;
+        const total = amount + interest;
+        const minCollateral = amount * 2;
+
+        document.getElementById('dispPrincipal').innerText = "TZS " + amount.toLocaleString();
+        document.getElementById('dispInterest').innerText = "TZS " + interest.toLocaleString();
+        document.getElementById('dispTotal').innerText = "TZS " + total.toLocaleString();
+        document.getElementById('dispCollateralReq').innerText = "TZS " + minCollateral.toLocaleString();
+
+        validateCollateral();
+        updateContract();
+    }
+
+    // Hakiki Dhamana (Mara 2 ya Mkopo)
+    function validateCollateral() {
+        const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+        const collVal = parseFloat(document.getElementById('collateralValue').value) || 0;
+        const collError = document.getElementById('collateralError');
+
+        if (collVal > 0 && collVal < (amount * 2)) {
+            collError.style.display = 'block';
+            return false;
+        } else {
+            collError.style.display = 'none';
+            return true;
+        }
+    }
+
+    // Sasisha Mkataba moja kwa moja (Auto-fill)
+    function updateContract() {
+        const name = document.getElementById('fullName').value || "[Jina la Mwombaji]";
+        const idNum = document.getElementById('idNumber').value || "[Namba ya Kitambulisho]";
+        const res = document.getElementById('residence').value || "[Makazi]";
+        const phone = document.getElementById('phone').value || "[Simu]";
+        const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+        const total = amount + (amount * 0.15);
+        const collName = document.getElementById('collateralName').value || "[Aina ya Kifaa]";
+        const collDesc = document.getElementById('collateralDesc').value || "";
+        const collVal = parseFloat(document.getElementById('collateralValue').value) || 0;
+
+        document.getElementById('cName').innerText = name;
+        document.getElementById('cId').innerText = idNum;
+        document.getElementById('cResidence').innerText = res;
+        document.getElementById('cPhone').innerText = phone;
+        document.getElementById('cAmount').innerText = amount.toLocaleString();
+        document.getElementById('cTotal').innerText = total.toLocaleString();
+        document.getElementById('cCollateral').innerText = collName + (collDesc ? " (" + collDesc + ")" : "");
+        document.getElementById('cCollVal').innerText = collVal.toLocaleString();
+    }
+
+    // Onyesha Picha ya Kifaa
+    function previewImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                collateralImgDataUrl = e.target.result;
+                const preview = document.getElementById('photoPreview');
+                preview.src = collateralImgDataUrl;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // Faili la Mkataba ulio-uploadiwa
+    function handleContractFile(event) {
+        const file = event.target.files[0];
+        if (file) {
+            uploadedContractName = file.name;
+            document.getElementById('uploadedFileName').innerText = "Faili limepakiwa: " + file.name;
+        }
+    }
+
+    //Mfumo wa Saini (Signature Canvas)
+    const canvas = document.getElementById('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let hasSigned = false;
+
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#000';
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvas.addEventListener('mousedown', (e) => { drawing = true; hasSigned = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    canvas.addEventListener('mouseup', () => { drawing = false; });
+
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); drawing = true; hasSigned = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    canvas.addEventListener('touchend', () => { drawing = false; });
+
+    function clearSignature() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hasSigned = false;
+    }
+
+    // Hakiki fomu kabla ya kuzalisha au kutuma
+    function validateAll() {
+        const name = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const idNum = document.getElementById('idNumber').value.trim();
+        const res = document.getElementById('residence').value.trim();
+        const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+        const collName = document.getElementById('collateralName').value.trim();
+        const collVal = parseFloat(document.getElementById('collateralValue').value) || 0;
+        const collDesc = document.getElementById('collateralDesc').value.trim();
+        const agree = document.getElementById('agreeTerms').checked;
+
+        if (!name || !phone || !idNum || !res || !collName || !collDesc) {
+            alert("Tafadhali jaza sehemu zote zenye alama ya nyota (*).");
+            return false;
+        }
+        if (amount < 5000 || amount > 50000) {
+            alert("Kiasi cha mkopo lazima kiwe kati ya TZS 5,000/= na TZS 50,000/=.");
+            return false;
+        }
+        if (collVal < amount * 2) {
+            alert("Masharti ya mkopo: Thamani ya dhamana lazima iwe angalau mara 2 ya mkopo (TZS " + (amount * 2).toLocaleString() + "/=).");
+            return false;
+        }
+        if (!collateralImgDataUrl) {
+            alert("Tafadhali pakia picha ya kifaa unachoweka dhamana.");
+            return false;
+        }
+        if (!hasSigned && !uploadedContractName) {
+            alert("Tafadhali weka saini yako kwenye kisanduku cha saini au pakia mkataba uliosainiwa.");
+            return false;
+        }
+        if (!agree) {
+            alert("Lazima ukubaliane na masharti ya mkataba kabla ya kuendelea.");
+            return false;
+        }
+        return true;
+    }
+
+    // Tengeneza Fomu Moja Kamili
+    function generateSummaryForm() {
+        if (!validateAll()) return;
+
+        const name = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        const idNum = document.getElementById('idNumber').value;
+        const res = document.getElementById('residence').value;
+        const amount = parseFloat(document.getElementById('loanAmount').value);
+        const interest = amount * 0.15;
+        const total = amount + interest;
+        const collName = document.getElementById('collateralName').value;
+        const collVal = parseFloat(document.getElementById('collateralValue').value);
+        const collDesc = document.getElementById('collateralDesc').value;
+
+        const refCode = "SAFP-" + Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById('sumDate').innerText = today;
+        document.getElementById('sumRef').innerText = refCode;
+        document.getElementById('sumName').innerText = name;
+        document.getElementById('sumPhone').innerText = phone;
+        document.getElementById('sumId').innerText = idNum;
+        document.getElementById('sumResidence').innerText = res;
+        document.getElementById('sumAmount').innerText = "TZS " + amount.toLocaleString() + "/=";
+        document.getElementById('sumInterest').innerText = "TZS " + interest.toLocaleString() + "/=";
+        document.getElementById('sumTotal').innerText = "TZS " + total.toLocaleString() + "/=";
+        document.getElementById('sumCollateral').innerText = collName;
+        document.getElementById('sumCollVal').innerText = "TZS " + collVal.toLocaleString() + "/=";
+        document.getElementById('sumCollDesc').innerText = collDesc;
+        document.getElementById('sumSignerName').innerText = name;
+
+        let contractStatus = "Umesainiwa Kidijitali Mtandaoni";
+        if (uploadedContractName) {
+            contractStatus += " + Faili Limepakiwa (" + uploadedContractName + ")";
+        }
+        document.getElementById('sumContractStatus').innerText = contractStatus;
+
+        document.getElementById('sumPhoto').src = collateralImgDataUrl;
+        document.getElementById('sumSig').src = canvas.toDataURL();
+
+        const summaryBox = document.getElementById('finalFormContainer');
+        summaryBox.style.display = 'block';
+        summaryBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Tuma Maombi Kwenda WhatsApp (0754690089)
+    function sendToWhatsApp() {
+        if (!validateAll()) return;
+        generateSummaryForm();
+
+        const name = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        const idNum = document.getElementById('idNumber').value;
+        const res = document.getElementById('residence').value;
+        const amount = parseFloat(document.getElementById('loanAmount').value);
+        const interest = amount * 0.15;
+        const total = amount + interest;
+        const collName = document.getElementById('collateralName').value;
+        const collVal = parseFloat(document.getElementById('collateralValue').value);
+        const collDesc = document.getElementById('collateralDesc').value;
+        const refCode = document.getElementById('sumRef').innerText;
+
+        const message = `*MAOMBI MAPYA YA MKOPO - SAFP GROUP*
+----------------------------------
+*Kumbukumbu:* ${refCode}
+*Tarehe:* ${today}
+
+*1. TAARIFA ZA MWOMBAJI:*
+• *Jina:* ${name}
+• *Simu:* ${phone}
+• *Kitambulisho:* ${idNum}
+• *Makazi:* ${res}
+
+*2. MAELEZO YA MKOPO:*
+• *Kiasi Kinachoombwa:* TZS ${amount.toLocaleString()}/=
+• *Riba (15%):* TZS ${interest.toLocaleString()}/=
+• *Jumla ya Marejesho:* TZS ${total.toLocaleString()}/=
+
+*3. DHAMANA (MARA 2 YA MKOPO):*
+• *Kifaa:* ${collName}
+• *Thamani:* TZS ${collVal.toLocaleString()}/=
+• *Maelezo:* ${collDesc}
+
+*4. MKATABA:*
+Nimesoma na kusaini mkataba wa SAFP GROUP na nakubaliana na masharti yote.
+----------------------------------
+_(Naambatanisha picha ya kifaa cha dhamana na fomu ya PDF hapa chini)_`;
+
+        const whatsappNumber = "255754690089";
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+        
+        alert("Taarifa zimeandaliwa! Unapelekwa WhatsApp kutuma ujumbe. Tafadhali kumbuka kuambatanisha (attach) picha ya kifaa chako na fomu uliyopakua kwenye chat hiyo.");
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
